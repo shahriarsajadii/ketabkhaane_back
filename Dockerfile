@@ -10,15 +10,15 @@ ENV PIP_TRUSTED_HOST=package-mirror.liara.ir
 
 # به‌روزرسانی پکیج‌ها و نصب ابزارهای پایه
 RUN apt-get update && apt-get install -y \
-    locales \
-    ca-certificates \
+#    locales \
+#    ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 # تنظیم زبان فارسی
-RUN echo "fa_IR.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
+#RUN echo "fa_IR.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
 
-ENV LANG=fa_IR.UTF-8
-ENV LC_ALL=fa_IR.UTF-8
+#ENV LANG=fa_IR.UTF-8
+#ENV LC_ALL=fa_IR.UTF-8
 
 COPY requirements.txt .
 
